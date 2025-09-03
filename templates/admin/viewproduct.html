@@ -1,0 +1,42 @@
+{% extends 'admin/masteradmin.html' %}
+{% load static %}
+{% block title %} 
+vieweproduct
+{% endblock %}
+<body>
+    {% if messages %}
+{% for messages in messages %}
+{{ messages }}<br>
+
+{% endfor %}
+{% endif %}
+    {% block content %}
+    <h1>Viewproduct</h1>
+    <p>Your Id is :{{requst.session.id}}</p>
+    <div>
+      <table>
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>description</th>
+            <th>price</th>
+            <th>image</th>
+            <th>delete</th>
+            <th>status</th>
+        </tr>
+          {% for i in data %}
+        <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.name}}</td>
+            <td>{{i.description}}</td>
+            <td>{{i.price}}</td>
+            <td><img src="{% get_media_prefix %}{{i.image}}" alt="" style="height:100px;width:100px;"></td>
+            <td><a href="{% url 'deleteproduct' %}?id={{i.id}}">Delete</a></td>
+            <td>{{i.status}}</td>
+        </tr>  
+        {% endfor %}
+      </table>
+    </div>
+    {% endblock %}
+</body>
+</html>

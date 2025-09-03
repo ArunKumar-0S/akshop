@@ -1,0 +1,40 @@
+{% extends 'admin/masteradmin.html' %}
+{% load static %}
+{% block title %} 
+viewcustomer
+{% endblock %}
+<body>
+{% if messages %}
+{% for messages in messages %}
+{{ messages }}<br>
+
+{% endfor %}
+{% endif %}
+    {% block content %}
+    <h1>Admin View Customer</h1>
+    <p>Your Id is :{{requst.session.id}}</p>
+    <div>
+        <table class="t_view">
+         <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>mail</th>
+            <th>mobile</th>
+            <th>delete</th>
+         </tr>
+
+            {% for i in data %}
+
+          <tr>
+              <td>{{i.id}} </td>
+              <td>{{i.name}} </td>
+              <td>{{i.mail}} </td>
+              <td>{{i.mobile}} </td>
+              <td><a href="{% url 'deletecustomer' %}?id={{i.id}}">Detection</a></td></td>
+          </tr>
+          {% endfor %}
+        </table>
+    </div>
+    {% endblock %}
+</body>
+</html>

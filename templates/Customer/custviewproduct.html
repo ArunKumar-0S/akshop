@@ -1,0 +1,30 @@
+{% extends 'Customer/custmaster.html' %}
+{% load static %}
+{% block title %} 
+All Products
+{% endblock %}
+{% block content %}
+<body>
+     <p>Your Id is :{{request.session.id}}</p>
+     <h1>Custviewproduct</h1>
+{% if messages %}
+{% for messages in messages %}
+{{ messages }}<br>
+
+{% endfor %}
+{% endif %}
+<div>
+{% for i in data %}
+<div>
+<img src="{% get_media_prefix %}{{i.image}}"alt="" style="height:200px;width:200px;">
+<br>
+<p>name : {{i.name}}</p>
+<p>{{i.description}}</p>
+<p>{{i.price}}</p>
+<button><a href="{% url 'Cust_Add_Cart' %}?pid={{i.id}}">Buy Now</a></button><br>
+</div>
+{% endfor %}
+</div>
+{% endblock %}    
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends 'Customer/custmaster.html' %}
+<!-- Add inside <head> or before </body> -->
+<script src="https://github.com/indhuani1994/eshop.git"></script>
+
+{% load static %}
+{% block title %} 
+MY orders
+{% endblock %}
+{% block content %}
+<h1>Customer Orders</h1>
+<body>
+
+{% for message in messages %}
+Swal.fire({
+icon: '{% if message.tags == "success" %}success{% elif message.tags == "error"
+%}error{% else %}info{% endif %}',
+title: '{{ message|escapejs }}',
+showConfirmButton: false,
+timer: 2000});
+{% endfor %}
+     <p>Your Id is :{{request.session.id}}</p>
+     <div>
+     <table class="t_view">
+          <tr>
+             <th>Product Id</th>
+             <th>Name</th>
+             <th>Price</th>
+          </tr>
+          {% for i in data %}
+          <tr>
+             <td>{{i.product_id}}</td>
+             <td>{{i.product_name}}</td>
+             <td>{{i.product_price}}</td>
+          </tr>
+{% endfor %}
+     </table>
+     </div>
+
+{% endblock %}
+

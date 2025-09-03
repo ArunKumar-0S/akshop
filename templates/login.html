@@ -1,0 +1,29 @@
+{% extends 'master.html' %}
+{% load static %}
+{% block title %} 
+Login
+{% endblock %}
+<body>
+    {% block content %}
+    <h1>Login</h1>
+  <div>
+    <h1>Customer Login</h1>
+    <form method="post" action="login1">
+        {% csrf_token %}
+    <table>
+        <tr><td>Username</td><td><input type="text" name="t1"></td></tr>
+        <tr><td>Password</td><td><input type="password" name="t2"></td></tr>
+        <tr>
+          <td>Member</td>
+          <td><select name="t3" id="">
+            <option value="admin">Admin</option>
+            <option value="Customer">Customer</option>
+        </select></td>
+        </tr>
+        <tr><td><input type="reset"value="clear"></td><td><button>Submit</button></td></tr>
+    </table>
+    </form>
+  </div>
+  {% endblock %}
+</body>
+</html>

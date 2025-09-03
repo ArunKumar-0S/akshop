@@ -1,0 +1,22 @@
+{% load static %}
+<head>
+        {% block title %}
+        {% endblock %}
+</head>
+<body>
+   <header>
+<h1>WELCOME TO ADMIN OUR AK-SHOP</h1>
+    <a href="{% url 'custhome' %}">Custhome</a>
+    <a href="{% url 'custorders' %}">My orders</a>
+    <a href="{% url 'custcart' %}">My cart</a>
+    <a href="{% url 'custviewproduct' %}">Cust view product</a>
+    <a href="{% url 'home' %}">Logout</a>
+   </header>
+        {% block content %}
+        {% endblock %}
+   <footer height="200">
+       THIS IS A CUSTOMER FOOTER
+   </footer>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% extends 'admin/masteradmin.html' %}
+{% block content %}
+{% load static %}
+{% block title %} 
+Addproduct
+{% endblock %}
+<body>
+     <h1>Add product</h1>
+     <p>Your Id is :{{requst.session.id}}</p>
+{% if messages %}
+{% for messages in messages %}
+{{ messages }}<br>
+
+{% endfor %}
+{% endif %}
+
+    <div>
+    <form action="product1" method="post" enctype="multipart/form-data">
+        {% csrf_token %}  
+        <table>
+           {{form.as_p}}
+           <tr>
+            <td>
+                <button type="submit">Add product</button>
+            </td>
+           </tr>
+        </table>
+    </form>
+    </div>
+    {% endblock %}
+</body>
+</html>

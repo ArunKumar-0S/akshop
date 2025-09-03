@@ -1,0 +1,33 @@
+{% extends 'master.html' %}
+{% block content %}
+{% load static %}
+<head>
+{% block title %}
+registration
+{% endblock %}
+</head>    
+<body>
+<h2>Registration page</h2>
+<h1>E-Commerce</h1>
+{% if messages %}
+{% for messages in messages %}
+{{ messages }}<br>
+
+{% endfor %}
+{% endif %}
+
+    <form action="reg1" method="post">
+         {% csrf_token %}  
+        <table>
+           {{form.as_p}}
+            <tr>
+                <td>
+                    <button type="reset">clear</button>
+                    <button type="submit">Register</button>
+                </td>
+            </tr>
+        </table>
+        </form>
+    {% endblock %}
+</body>
+</html>

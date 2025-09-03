@@ -1,0 +1,13 @@
+{% extends 'Customer/custmaster.html' %}
+{% load static %}
+{% block title %} 
+My cart
+{% endblock %}
+<body>
+     {% block content %}
+     <h1>Custcart</h1>
+     <p>Your Id is :{{request.session.id}}</p>
+
+{% endblock %}
+</body>
+</html>

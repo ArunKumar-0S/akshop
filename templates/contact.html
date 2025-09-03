@@ -1,0 +1,42 @@
+{% extends 'master.html' %}
+{% load static %}
+{% block title %} 
+Contact
+{% endblock %}
+<body>
+    {% block content %}
+    <h1>Contact Page</h1>
+    <center>
+  <div>
+    <h1>Contact Us</h1>
+<table>
+        <p>Leave us your info and we will get back to you</p>
+        <tr>
+        <td>Name</td>
+        <td><input type="text"name="text"></tr>
+    </tr>
+    <tr>
+        <td>Email Address</td>
+        <td><textarea name="text" id="yourid"></textarea></td>
+    </tr>
+    <tr>
+        <td>Mobile Number</td>
+        <td><input type="tel"name="mobile" pattern="[0-9]{10}"placeholder="10-digit numer"required></td>
+    </tr>
+    <tr>
+        <td>Subject</td>
+        <td><input type="text"></td>
+    </tr>
+    <tr>
+        <td>Meassage</td><td><input type="text"name="text"></td>
+    </tr>
+    <tr>
+        <td><input type="reset"value="clear"></td><td><input type="Submit"value="Send Message"></td>
+    </tr>
+</table>
+</div>
+  {% endblock %}
+  </center>
+   
+</body>
+</html>    

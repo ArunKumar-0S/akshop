@@ -1,0 +1,12 @@
+{% extends 'admin/masteradmin.html' %}
+{% load static %}
+{% block title %} 
+Adminhome
+{% endblock %}
+<body>
+    {% block content %}
+    <h1>Admin Home</h1>
+    <p>Your Id is :{{requst.session.id}}</p>
+    {% endblock %}
+</body>
+</html>

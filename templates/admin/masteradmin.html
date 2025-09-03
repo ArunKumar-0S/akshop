@@ -1,0 +1,142 @@
+{% load static %}
+<head>
+        {% block title %}
+        {% endblock %}
+        <style>
+header {
+min-height: 100px;
+width: 100%;
+border: 2px solid black;
+background-color: rgb(112, 5, 80);
+}
+footer {
+min-height: 100px;
+width: 100%;
+border: 2px solid black;
+background-color: blue;
+}
+#head_h1 {
+font-size: 40px;
+color: black;
+text-shadow: 2px 2px 2px white;
+;
+}
+p {
+color: rgb(0, 0, 0);
+}
+p {
+font-size: 25px;
+}
+nav {
+height: 50px;
+width: 100%;
+border: 2px solid black;
+background-color: rgb(42, 230, 255);
+}
+a {
+font-size: 20px;
+text-align: center;
+text-decoration: none;
+margin: 10px;
+padding: 10px;
+color: white;
+}
+#main {
+background-color: bisque;
+}
+#abt_p {
+text-align: justify;
+text-indent: 50px;
+line-height: 45px;
+}
+button,
+input[type=reset],
+input[type=submit] {
+height: 50px;
+width: 200px;
+background-color: blue;
+border-radius: 50px;
+color: white;
+border-style: none;
+margin: 20px;
+transition: background-color 3s, color 3s;
+}
+a:visited {
+color: red;
+}
+a {
+color: white;
+}
+button:hover,
+input[type=reset]:hover,
+input[type=submit]:hover {
+background-color: greenyellow;
+color: black;
+}
+.t1:focus {
+background-color: gainsboro;
+}
+input,
+select {
+height: 42px;
+width: 300px;
+border-radius: 5px;
+margin: 20px;
+}
+textarea {
+height: 142px;
+width: 300px;
+}
+.container {
+margin: 20px;
+display: flex;
+justify-content: space-around;
+flex-wrap: wrap;
+}
+.h_img {
+height: 200px;
+width: 200px;
+margin: 10px;
+}
+.item {
+min-height: 400px;
+width: 300px;
+background-color: azure;
+}
+.t_view {
+min-height: 200px;
+width: 70%;
+}
+.t_view th {
+background-color: blue;
+height: 55px;
+}
+.t_view tr:nth-child(odd) {
+height: 55px;
+background-color: rgb(205, 229, 254);
+}
+.t_view tr:nth-child(even) {
+height: 55px;
+background-color: white;
+}
+</style>  
+</head>
+<body> 
+   <header>
+<h1>WELCOME TO ADMIN OUR AK-SHOP</h1>
+    <a href="{% url 'adminhome' %}">Adminhome</a>
+    <a href="{% url 'addproduct' %}">Aaddproduct</a>
+    <a href="{% url 'home' %}">Logout</a>
+    <a href="{% url 'viewcustomer' %}">Viewcustomer</a>
+    <a href="{% url 'viewproduct' %}">Viewproduct</a>
+    <a href="{% url 'viewsales' %}">View Orders</a>
+    <a href="{% url 'home' %}">Logout</a>
+  </header>
+        {% block content %}
+        {% endblock %}
+    <footer height="200">
+       THIS IS A ADMIN FOOTER
+    </footer>
+
+</body>
+</html>

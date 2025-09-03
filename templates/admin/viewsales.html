@@ -1,0 +1,35 @@
+{% extends 'admin/masteradmin.html' %}
+{% load static %}
+{% block title %} 
+viewssales
+{% endblock %}
+<body>
+    {% if messages %}
+{% for messages in messages %}
+{{ messages }}<br>
+
+{% endfor %}
+{% endif %}
+    {% block content %}
+     <h1>Admin View Sales</h1>
+    <div>
+      <table class="t_view">
+        <tr>
+            <th>Customer Id</th>
+            <th>product Id</th>
+            <th>name</th>
+            <th>price</th>
+        </tr>
+          {% for i in data %}
+        <tr>
+            <td>{{i.cust_id}}</td>
+            <td>{{i.product_id}}</td>
+            <td>{{i.product_name}}</td>
+            <td>{{i.product_price}}</td>
+         </tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}
+</body>
+</html>
